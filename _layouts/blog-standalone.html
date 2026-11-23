@@ -35,41 +35,6 @@
         <div class="{% if page.blog_index %}blog-index{% else %}blog-content{% endif %}">
           {{ content }}
         </div>
-
-        {% unless page.blog_index %}
-          <footer class="blog-view-count" aria-label="Page view count">
-            {% if page.lang == "en" %}
-              Total views <span id="busuanzi_page_pv" data-unavailable="View count is temporarily unavailable. Please try again later.">Loading...</span>
-            {% else %}
-              浏览总量 <span id="busuanzi_page_pv" data-unavailable="暂时无法获取浏览量，请稍后再试">加载中...</span> 次
-            {% endif %}
-          </footer>
-          <script data-blog-view-count>
-            (function () {
-              const counter = document.getElementById("busuanzi_page_pv");
-              const controller = new AbortController();
-              const timeout = setTimeout(function () { controller.abort(); }, 8000);
-
-              fetch("https://cdn.busuanzi.cc/api.php", {
-                method: "POST",
-                body: JSON.stringify({ url: window.location.href, referrer: document.referrer }),
-                signal: controller.signal
-              }).then(function (response) {
-                if (!response.ok) throw new Error("View count request failed");
-                return response.json();
-              }).then(function (data) {
-                const count = String(data.busuanzi_page_pv);
-                if (!/^\d+$/.test(count)) throw new Error("Invalid view count");
-                counter.textContent = count;
-              }).catch(function () {
-                counter.textContent = "—";
-                counter.title = counter.dataset.unavailable;
-              }).finally(function () {
-                clearTimeout(timeout);
-              });
-            })();
-          </script>
-        {% endunless %}
       </article>
     </main>
     {% include analytics.html %}
