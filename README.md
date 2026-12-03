@@ -14,10 +14,10 @@
 | --- | --- |
 | `_config.yml` | 全站配置：标题、域名、作者资料、collections、插件、Sass、permalink 等。修改后需要重启 Jekyll 服务。 |
 | `CNAME` | GitHub Pages 自定义域名，目前是 `jiatongguo.top`。 |
-| `_data/navigation.yml` | 顶部导航栏配置。目前包含 Publications、Research、News、Blog、MyLife、CV。 |
+| `_data/navigation.yml` | 顶部导航栏配置。目前包含 Research、News、Blog、MyLife、CV。 |
 | `_pages/` | 主要页面目录。首页是 `_pages/about.md`，因为它设置了 `permalink: /`。 |
 | `_posts/` | Blog 文章目录。Blog 列表页路径是 `/posts/`。 |
-| `_publications/` | 论文 collection，由 `_pages/publications.html` 渲染。 |
+| `_publications/` | 论文 collection，用于生成单篇论文详情页。 |
 | `_talks/` 和 `_teaching/` | 演讲和教学 collection，保留自 Academic Pages。 |
 | `files/` | 对外下载文件，例如 `cv.pdf`、论文 PDF、BibTeX。 |
 | `images/` | 头像、favicon、项目图片和站点通用图片。 |
