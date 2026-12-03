@@ -4,12 +4,7 @@ title: "Research"
 permalink: /research/
 author_profile: true
 ---
-I have several research experience in the following directions:
-* [FPGA In-BRAM Computation](#tensor-based-hardware-efficient-on-device-training-framework-with-fpga-in-bram-computation)
-* [Neuronal Synchronization and Oscillation](#how-inhibitory-neural-circuits-govern-multi-band-neuronal-oscillations)
-* [Reconfigurable Neuromorphic Hardware Design](#reconfigurable-neuromorphic-hardware-design-for-spiking-neuron-model) 
-* [Autonomous Running Robot](#international-contest-of-autonomous-running-robots)
-* [FPGA Digital Image Processing System](#digital-image-processing-system-based-on-pynq-z2-fpga)
+*To be updated following the acceptance of corresponding papers*
 
 ## Tensor-based Hardware-Efficient On-device Training Framework with FPGA In-BRAM Computation
 
