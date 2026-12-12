@@ -59,7 +59,7 @@ Education
 <div class="institution-entry__details" markdown="1">
 
 Sept. 2025 - Present: **Boston University (BU)**
-* **Ph.D. Candidate** in Computer Engineering
+* **Ph.D. Candidate** in Electrical and Computer Engineering
 * Advisor: Prof. [Eshed Ohn-bar](https://scholar.google.com/citations?hl=en&user=p9zVBV4AAAAJ&view_op=list_works&sortby=pubdate)
 
 </div>
