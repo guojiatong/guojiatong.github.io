@@ -60,6 +60,8 @@ Education
 
 Sept. 2025 - Present: **Boston University (BU)**
 * **Ph.D. Candidate** in Electrical and Computer Engineering
+* GPA 3.95/4 in Computer Engineering and Computer Science
+* Courses (Graduate-level): Robot Learning (A), Computer Vision (A), Generative Model (A), Digital Image Processing and Communication (A), Deep Learning (A-), AI Agents and Human-AI Interaction (A)
 * Advisor: Prof. [Eshed Ohn-bar](https://scholar.google.com/citations?hl=en&user=p9zVBV4AAAAJ&view_op=list_works&sortby=pubdate)
 
 </div>
