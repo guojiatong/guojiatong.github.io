@@ -6,6 +6,18 @@ author_profile: true
 ---
 *To be updated following the acceptance of corresponding papers*
 
+## A Segmentation Dataset Generated in CARLA UE5
+
+[Jan 2026 - Present] **Paper under review**
+
+## A Dog–Human Interaction Dataset for Transfer to Quadruped Robots
+
+[Oct 2025 - Present] **Paper under review**
+
+## A VR-Assisted Study of Memory and Navigation in the Human Brain
+
+[May 2026 - Present] **Ongoing**
+
 ## Tensor-based Hardware-Efficient On-device Training Framework with FPGA In-BRAM Computation
 
 <img loading="eager" decoding="async" src = "/images/bram.png" width="300" height="200"/>
