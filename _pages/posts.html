@@ -9,16 +9,22 @@ blog_index: true
 
 <p>Essays, reflections, and notes.</p>
 
+{% assign published_posts = site.posts | where_exp: "post", "post.published != false" %}
+{% assign articles = published_posts | group_by_exp: "post", "post.url | replace: '-en/', '/'" %}
+
 <ul class="blog-post-list">
-  {% for post in site.posts %}
-    {% unless post.published == false %}
-      <li class="blog-post-list__item">
-        <time class="blog-post-list__date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
-        <a class="blog-post-list__title" href="{{ base_path }}{{ post.url }}">{{ post.title }}</a>
-        {% if post.excerpt %}
-          <p class="blog-post-list__excerpt">{{ post.excerpt | markdownify | strip_html | truncate: 180 }}</p>
-        {% endif %}
-      </li>
-    {% endunless %}
+  {% for article in articles %}
+    {% assign article_date = article.items.first.date %}
+    <li class="blog-post-list__item">
+      <time class="blog-post-list__date" datetime="{{ article_date | date_to_xmlschema }}">{{ article_date | date: "%b %-d, %Y" }}</time>
+      {% for post in article.items %}
+        <div lang="{{ post.lang | escape }}">
+          <a class="blog-post-list__title" href="{{ base_path }}{{ post.url }}">{{ post.title }}</a>
+          {% if post.excerpt %}
+            <p class="blog-post-list__excerpt">{{ post.excerpt | markdownify | strip_html | truncate: 180 }}</p>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </li>
   {% endfor %}
 </ul>
