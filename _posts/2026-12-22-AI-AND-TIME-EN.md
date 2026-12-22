@@ -28,6 +28,6 @@ I’ve begun to worry about another gap in time, one that could last much longer
 
 Whenever the conversation turns to technological revolutions, someone is always there to reassure us. Every industrial revolution in history has had its growing pains, they say, and eventually, life gets better for humanity. I don’t doubt that for a second. But a history textbook can breeze past “a few decades of adjustment” in half a sentence. For someone living through them, those decades are long enough to go from the prime of youth to gray at the temples. Human civilization has plenty of time to wait for the relations of production to catch up with the forces of production. But how many times in one life can any of us afford to wait for “eventually”?
 
-On paper, all it takes to get from “They don’t need me to work anymore” to “I don’t need to work anymore” is to move a single Chinese character, 我 (“me” or “I”), to the front of the sentence.
+On paper, all it takes to get from “They don’t need me to work anymore” (<span lang="zh-CN">用不着我干活了</span>) to “I don’t need to work anymore” (<span lang="zh-CN">我用不着干活了</span>) is to move a single Chinese character, 我 (“me” or “I”), to the front of the sentence.
 
 In the world we live in, it might take the better part of a lifetime.
