@@ -35,6 +35,28 @@
         <div class="{% if page.blog_index %}blog-index{% else %}blog-content{% endif %}">
           {{ content }}
         </div>
+
+        {% if jekyll.environment == "production" and page.date and page.blog_index != true %}
+          {% comment %}Keep the launch date fixed to separate these counters from the retired ones.{% endcomment %}
+          {% assign launch_date = "2026-12-22" %}
+          {% assign article_path = page.url | replace: '-en/', '/' %}
+          {% assign original_post = site.posts | where: "url", article_path | first %}
+          {% assign count_since = original_post.date | default: page.date | date: "%Y-%m-%d" %}
+          {% if count_since < launch_date %}{% assign count_since = launch_date %}{% endif %}
+
+          <footer class="blog-view-count">
+            {% if page.lang == "en" %}Total views{% else %}累计浏览量{% endif %}
+            <output id="blog-views" data-url="{{ base_path | escape }}/blog-views/{{ launch_date }}{{ article_path | escape }}"
+                    data-unavailable="{% if page.lang == 'en' %}Unavailable{% else %}暂不可用{% endif %}">—</output>
+            <span aria-hidden="true"> · </span>
+            {% if page.lang == "en" %}
+              Since <time datetime="{{ count_since }}">{{ count_since | date: "%b %-d, %Y" }}</time>
+            {% else %}
+              自 <time datetime="{{ count_since }}">{{ count_since | date: "%Y 年 %-m 月 %-d 日" }}</time> 起统计
+            {% endif %}
+          </footer>
+          <script defer src="{{ base_path }}/assets/js/blog-view-count.js"></script>
+        {% endif %}
       </article>
     </main>
     {% include analytics.html %}
