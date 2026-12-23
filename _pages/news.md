@@ -27,6 +27,7 @@ author_profile: true
 * [Sept] Got my first Undergraduate National Scholarship
 
 ## 2021
+* [Sept] Started my journey at Huazhong University of Science and Technology in Wuhan, China
 * [June] Graduated from Sanmenxia Foreign Language Senior High School (with scoring 673/750 in Henan Province College Entrance Examination)
 
 ## 2003
