@@ -10,6 +10,7 @@ author_profile: true
 * [May 21] Joined Prof. Stangl's lab to collaborate on a VR-based neuroscience project
 
 ## 2025
+* [Sept 02] Started my PhD journey at Boston University in Boston, Massachusetts
 * [Aug 05] Arrived at Boston!
 * [June 20] Graduated from Huazhong University of Science and Technology with Outstanding Graduate Honor
 * [Apr] Admitted by Boston University ECE PhD program with CISE PhD Award
