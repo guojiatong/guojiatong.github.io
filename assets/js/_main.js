@@ -1,106 +1,73 @@
-/* ==========================================================================
-   Various functions that we want to use within the template
-   ========================================================================== */
-
-// Determine the expected state of the theme toggle, which can be "dark", "light", or
-// "system". Default is "system".
-let determineThemeSetting = () => {
-  let themeSetting = localStorage.getItem("theme");
-  return (themeSetting != "dark" && themeSetting != "light" && themeSetting != "system") ? "system" : themeSetting;
-};
-
-// Determine the computed theme, which can be "dark" or "light". If the theme setting is
-// "system", the computed theme is determined based on the user's system preference.
-let determineComputedTheme = () => {
-  let themeSetting = determineThemeSetting();
-  if (themeSetting != "system") {
-    return themeSetting;
-  }
-  return browserPref;
-};
-
-// detect OS/browser preference
-const browserPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-
-// Set the theme on page load or when explicitly called
-let setTheme = (theme) => {
-  const use_theme =
-    theme ||
-    localStorage.getItem("theme") ||
-    $("html").attr("data-theme") ||
-    browserPref;
-
-  if (use_theme === "dark") {
-    $("html").attr("data-theme", "dark");
-    $("#theme-icon").removeClass("fa-sun").addClass("fa-moon");
-  } else if (use_theme === "light") {
-    $("html").removeAttr("data-theme");
-    $("#theme-icon").removeClass("fa-moon").addClass("fa-sun");
-  }
-};
-
-// Toggle the theme manually
-var toggleTheme = () => {
-  const current_theme = $("html").attr("data-theme");
-  const new_theme = current_theme === "dark" ? "light" : "dark";
-  localStorage.setItem("theme", new_theme);
-  setTheme(new_theme);
-};
-
-/* ==========================================================================
-   Plotly integration script so that Markdown codeblocks will be rendered
-   ========================================================================== */
-
-// Read the Plotly data from the code block, hide it, and render the chart as new node. This allows for the 
-// JSON data to be retrieve when the theme is switched. The listener should only be added if the data is 
-// actually present on the page.
 import { plotlyDarkLayout, plotlyLightLayout } from './theme.js';
-let plotlyElements = document.querySelectorAll("pre>code.language-plotly");
-if (plotlyElements.length > 0) {
-  document.addEventListener("readystatechange", () => {
-    if (document.readyState === "complete") {
-      plotlyElements.forEach((elem) => {
-        // Parse the Plotly JSON data and hide it
-        var jsonData = JSON.parse(elem.textContent);
-        elem.parentElement.classList.add("hidden");
 
-        // Add the Plotly node
-        let chartElement = document.createElement("div");
-        elem.parentElement.after(chartElement);
+const colorScheme = window.matchMedia('(prefers-color-scheme: dark)');
+const charts = new Map();
 
-        // Set the theme for the plot and render it
-        const theme = (determineComputedTheme() === "dark") ? plotlyDarkLayout : plotlyLightLayout;
-        if (jsonData.layout) {
-          jsonData.layout.template = (jsonData.layout.template) ? { ...theme, ...jsonData.layout.template } : theme;
-        } else {
-          jsonData.layout = { template: theme };
-        }
-        Plotly.react(chartElement, jsonData.data, jsonData.layout);
-      });
-    }
-  });
+// Storage can be disabled even when JavaScript is enabled.
+let themeSetting;
+try {
+  themeSetting = localStorage.getItem("theme");
+} catch {
+  // Use the system preference until the visitor picks a theme.
 }
 
-/* ==========================================================================
-   Actions that should occur when the page has been fully loaded
-   ========================================================================== */
+async function drawChart(code, theme) {
+  const pre = code.parentElement;
+  let chart = charts.get(code);
+  try {
+    const { data, layout = {} } = JSON.parse(code.textContent);
+    if (!chart) {
+      chart = document.createElement("div");
+      pre.after(chart);
+      charts.set(code, chart);
+    }
+    const template = { ...theme, ...layout.template };
+    await window.Plotly.react(chart, data, { ...layout, template }, { responsive: true });
+    pre.classList.add("hidden");
+  } catch {
+    // A bad plot must not hide its source or prevent later plots from rendering.
+    pre.classList.remove("hidden");
+    if (chart) {
+      chart.remove();
+      charts.delete(code);
+    }
+  }
+}
+
+function setTheme() {
+  const manual = themeSetting === "light" || themeSetting === "dark";
+  const dark = manual ? themeSetting === "dark" : colorScheme.matches;
+  if (dark) {
+    $("html").attr("data-theme", "dark");
+  } else {
+    $("html").removeAttr("data-theme");
+  }
+  $("#theme-icon").toggleClass("fa-moon", dark).toggleClass("fa-sun", !dark);
+  $("#theme-toggle button").attr("aria-pressed", String(dark));
+
+  if (window.Plotly) {
+    const theme = dark ? plotlyDarkLayout : plotlyLightLayout;
+    document.querySelectorAll("pre>code.language-plotly").forEach(code => drawChart(code, theme));
+  }
+}
 
 $(document).ready(function () {
-  // SCSS SETTINGS - These should be the same as the settings in the relevant files 
-  const scssLarge = 925;          // pixels, from /_sass/_themes.scss
-  const scssMastheadHeight = 70;  // pixels, from the current theme (e.g., /_sass/theme/_default.scss)
+  const scssMastheadHeight = 70; // pixels, from /_sass/theme/_default.scss
 
-  // If the user hasn't chosen a theme, follow the OS preference
   setTheme();
-  window.matchMedia('(prefers-color-scheme: dark)')
-        .addEventListener("change", (e) => {
-          if (!localStorage.getItem("theme")) {
-            setTheme(e.matches ? "dark" : "light");
-          }
-        });
+  colorScheme.addEventListener?.("change", () => {
+    if (themeSetting !== "light" && themeSetting !== "dark") setTheme();
+  });
 
-  // Enable the theme toggle
-  $('#theme-toggle').on('click', toggleTheme);
+  $("#theme-toggle button").on("click", function () {
+    themeSetting = $("html").attr("data-theme") === "dark" ? "light" : "dark";
+    try {
+      localStorage.setItem("theme", themeSetting);
+    } catch {
+      // The selection still applies to the current page.
+    }
+    setTheme();
+  });
 
   // Enable the sticky footer
   const $body = $("body");
@@ -122,16 +89,34 @@ $(document).ready(function () {
   // FitVids init
   fitvids();
 
-  // Follow menu drop down
-  $(".author__urls-wrapper button").on("click", function () {
-    $(".author__urls").fadeToggle("fast", function () { });
-    $(".author__urls-wrapper button").toggleClass("open");
-  });
+  // Clear temporary animation styles when CSS switches to the desktop sidebar.
+  const $follow = $(".author__urls-wrapper button");
+  const $links = $(".author__urls");
+  function setFollowOpen(open) {
+    $follow.attr("aria-expanded", String(open));
+    $links.stop(true, true);
+    if (open) $links.fadeIn("fast");
+    else $links.fadeOut("fast");
+  }
 
-  // Restore the follow menu if toggled on a window resize
-  jQuery(window).on('resize', function () {
-    if ($('.author__urls.social-icons').css('display') == 'none' && $(window).width() >= scssLarge) {
-      $(".author__urls").css('display', 'block')
+  $follow.on("click", function () {
+    setFollowOpen($follow.attr("aria-expanded") !== "true");
+  });
+  $(".author__urls-wrapper").on("keydown", function (event) {
+    if (event.key === "Escape" && $follow.attr("aria-expanded") === "true") {
+      setFollowOpen(false);
+      $follow.trigger("focus");
+    }
+  });
+  $(document).on("click focusin", function (event) {
+    if ($follow.attr("aria-expanded") === "true" && !$(event.target).closest(".author__urls-wrapper").length) {
+      setFollowOpen(false);
+    }
+  });
+  $(window).on("resize", function () {
+    if (!$follow.is(":visible")) {
+      $follow.attr("aria-expanded", "false");
+      $links.stop(true, true).css("display", "");
     }
   });
 

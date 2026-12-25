@@ -6,12 +6,17 @@
 */
 
 var $nav = $('#site-nav');
-var $btn = $('#site-nav button');
+var $btn = $('#site-nav > button');
 var $vlinks = $('#site-nav .visible-links');
 var $vlinks_persist_tail = $vlinks.children("*.persist.tail");
 var $hlinks = $('#site-nav .hidden-links');
 
 var breaks = [];
+
+function setNavOpen(open) {
+  $hlinks.toggleClass('hidden', !open);
+  $btn.toggleClass('close', open).attr('aria-expanded', String(open));
+}
 
 function updateNav() {
 
@@ -27,10 +32,9 @@ function updateNav() {
       // Move item to the hidden list
       $vlinks.children("*:not(.persist)").last().prependTo($hlinks);
 
-      availableSpace = $btn.hasClass("hidden") ? $nav.width() : $nav.width() - $btn.width() - 30;
-
-      // Show the dropdown btn
+      // Reserve room for the toggle as soon as the first link moves.
       $btn.removeClass("hidden");
+      availableSpace = $nav.width() - $btn.width() - 30;
     }
 
     // The visible list is not overflowing
@@ -50,8 +54,7 @@ function updateNav() {
     // Hide the dropdown btn if hidden list is empty
     if (breaks.length < 1) {
       $btn.addClass('hidden');
-      $btn.removeClass('close');
-      $hlinks.addClass('hidden');
+      setNavOpen(false);
     }
   }
 
@@ -74,15 +77,25 @@ function updateNav() {
 $(window).on('resize', function () {
   updateNav();
 });
-if (screen.orientation) {
+if (screen.orientation && screen.orientation.addEventListener) {
   screen.orientation.addEventListener("change", function () {
     updateNav();
   });
 }
 
 $btn.on('click', function () {
-  $hlinks.toggleClass('hidden');
-  $(this).toggleClass('close');
+  setNavOpen($hlinks.hasClass('hidden'));
+});
+
+$(document).on('click focusin', function (event) {
+  if ($btn.hasClass('close') && !$nav[0].contains(event.target)) setNavOpen(false);
+});
+
+$nav.on('keydown', function (event) {
+  if (event.key === 'Escape' && $btn.hasClass('close')) {
+    setNavOpen(false);
+    $btn.trigger('focus');
+  }
 });
 
 updateNav();

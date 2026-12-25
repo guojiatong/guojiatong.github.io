@@ -177,7 +177,7 @@
   min-width: 250px;
   background: var(--global-bg-color);
 
-  a {
+  a, #theme-toggle button {
     display: block;
     margin: 0 1rem;
     padding: 0.5rem 0;
@@ -189,17 +189,20 @@
     }
   }
 
-  button {
+  > button {
     position: absolute;
     height: 2.5rem;
     right: 0;
     padding: 0 0.5rem;
     border: 0;
-    outline: none;
     background-color: var(--global-base-color);
     color: #fff;
     cursor: pointer;
     z-index: 100;
+
+    .navicon {
+      display: block;
+    }
   }
 
   .visible-links {
@@ -225,16 +228,18 @@
       }
     }
 
-    #theme-toggle {
-      a {
-        width: 25px;
-        display: flex;
-        justify-content: center;
-        cursor: pointer;
-      }
+    #theme-toggle button {
+      width: 25px;
+      margin-right: 0;
+      display: flex;
+      justify-content: center;
+      font: inherit;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
     }
 
-    a {
+    a, #theme-toggle button {
       position: relative;
 
       &:before {
@@ -268,7 +273,7 @@
     padding: 5px;
     border: 1px solid var(--global-border-color);
     border-radius: $border-radius;
-    background: #fff;
+    background: var(--global-bg-color);
     box-shadow: 0 0 10px rgba(#000, 0.25);
 
     a {
@@ -303,7 +308,7 @@
       width: 0;
       border-style: solid;
       border-width: 0 10px 10px;
-      border-color: #fff transparent;
+      border-color: var(--global-bg-color) transparent;
       display: block;
       z-index: 1;
     }

@@ -1,17 +1,16 @@
-{% if post.read_time %}
-  {% assign words = post.content | strip_html | number_of_words %}
-{% elsif page.read_time %}
-  {% assign words = page.content | strip_html | number_of_words %}
-{% endif %}
-
-{% if site.words_per_minute %}
-  {% if words < 180 %}
-	  {{ site.data.ui-text[site.locale].less_than | default: "less than" }} 1 {{ site.data.ui-text[site.locale].minute_read | default: "minute read" }}
-	{% elsif words < 360 %}
-	  1 {{ site.data.ui-text[site.locale].minute_read | default: "minute read" }}
-	{% else %}
-	  {{ words | divided_by:site.words_per_minute }} {{ site.data.ui-text[site.locale].minute_read | default: "minute read" }}
-	{% endif %}
+{% assign article = page %}
+{% if post.read_time %}{% assign article = post %}{% endif %}
+{% assign text = article.content | strip_html %}
+{% assign language = article.lang | slice: 0, 2 %}
+{% if language == "zh" %}
+  {% comment %}Estimate two characters per word for text without spaces.{% endcomment %}
+  {% assign words = text | strip_newlines | remove: ' ' | size | divided_by: 2 %}
 {% else %}
-  {{ site.data.ui-text[site.locale].undefined_wpm | "Undefined parameter words_per_minute at _config.yml" }}
+  {% assign words = text | number_of_words %}
+{% endif %}
+{% if site.words_per_minute and site.words_per_minute > 0 %}
+  {% assign minutes = words | divided_by: site.words_per_minute %}
+  {% if minutes < 1 %}{{ site.data.ui-text[site.locale].less_than | default: "less than" }} 1{% else %}{{ minutes }}{% endif %} {{ site.data.ui-text[site.locale].minute_read | default: "minute read" }}
+{% else %}
+  {{ site.data.ui-text[site.locale].undefined_wpm | default: "Undefined parameter words_per_minute at _config.yml" }}
 {% endif %}
