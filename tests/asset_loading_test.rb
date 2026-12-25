@@ -5,7 +5,15 @@ render = ->(content, page = {}) { template.render!({ "content" => content, "page
 
 ordinary = render.call("<h2>Education</h2><p>Boston University</p>")
 raise "Ordinary pages load diagram libraries" if ordinary.match?(/mathjax@|plotly\.min|mermaid@|polyfill\.min/)
-raise "Sitemap link changed" unless ordinary.include?('<a href="/sitemap/">Sitemap</a>')
+raise "Unexpected visible footer content" unless ordinary.strip.empty?
+
+%w[default cv-layout].each do |name|
+  layout = File.read(File.expand_path("../_layouts/#{name}.html", __dir__))
+  raise "Site footer restored in #{name}" if layout.match?(/page__footer|include footer\.html/)
+  raise "Missing page scripts in #{name}" unless layout.include?("{% include scripts.html %}")
+end
+scripts = File.read(File.expand_path("../_includes/scripts.html", __dir__))
+raise "Missing conditional assets" unless scripts.include?("{% include footer/custom.html %}")
 
 ['\[x^2\]', '\(x^2\)', '$$x^2$$', '<script type="math/tex">x</script>'].each do |math|
   output = render.call(math)

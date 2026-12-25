@@ -69,23 +69,6 @@ $(document).ready(function () {
     setTheme();
   });
 
-  // Enable the sticky footer
-  const $body = $("body");
-  const $footer = $(".page__footer");
-  const bumpIt = function () {
-    $body.css("margin-bottom", $footer.outerHeight(true));
-  };
-  let footerTimer = null;
-  const scheduleFooterUpdate = function () {
-    if (footerTimer !== null) return;
-    footerTimer = window.setTimeout(function () {
-      footerTimer = null;
-      bumpIt();
-    }, 250);
-  };
-  $(window).on("resize", scheduleFooterUpdate);
-  bumpIt();
-
   // FitVids init
   fitvids();
 

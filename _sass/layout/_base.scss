@@ -1,12 +1,6 @@
 /* ==========================================================================
    BASE ELEMENTS
    ========================================================================== */
-html {
-  /* sticky footer fix */
-  position: relative;
-  min-height: 100%;
-}
-
 body {
   /* Set via _themes.scss */
   color: var(--global-text-color);
@@ -14,7 +8,6 @@ body {
 
   margin: 0;
   padding: $masthead-height 0 0;
-  padding-bottom: 9em;
   font-family: $global-font-family;
   line-height: 1.5;
 
@@ -358,8 +351,7 @@ b, i, strong, em, blockquote, p, q, span, figure, img, h1, h2, header, input, a,
     .toc,
     .page__share,
     .page__related,
-    .ads,
-    .page__footer {
+    .ads {
       display: none;
     }
   }
